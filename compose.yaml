@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: pawly
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run ./pawly init}
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "pawly"]
+      interval: 2s
+      timeout: 4s
+      retries: 40
+  migrate:
+    build: ./db
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: pawly
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD:?Run ./pawly init}
+    entrypoint: ["/bin/bash", "/db/migrate.sh"]
+volumes:
+  data:

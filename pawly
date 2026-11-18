@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+  init)
+    if [ ! -e .env ]; then
+      umask 077
+      owner=$(openssl rand -hex 24)
+      app=$(openssl rand -hex 24)
+      printf 'POSTGRES_PASSWORD=%s\nAPP_PASSWORD=%s\n' "$owner" "$app" > .env
+    fi ;;
+  up) ./pawly init; docker compose up -d --wait db; docker compose run --build --rm --no-deps migrate ;;
+  sql) docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U postgres -d pawly ;;
+  stop) docker compose stop ;;
+  *) echo "See README.md"; exit 2 ;;
+esac
