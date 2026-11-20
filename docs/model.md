@@ -7,4 +7,11 @@ erDiagram
  customers ||--o{ pets : owns
  species ||--o{ pets : classifies
  organizations ||--o{ executors : employs
+ executors ||--o{ shifts : works
+ executors ||--o{ executor_services : offers
+ services ||--o{ executor_services : priced
+ services ||--o{ service_species : supports
+ species ||--o{ service_species : available
 ```
+
+Цена и длительность зависят от всей пары исполнитель–услуга. В таблице совместимости нет неключевых атрибутов. Окончание смены определяется парой исполнитель–начало. При удалении услуги исчезают только зависимые записи совместимости. Действующие тарифы защищают услугу от удаления.
