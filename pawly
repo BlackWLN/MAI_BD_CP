@@ -9,9 +9,9 @@ case "${1:-}" in
       app=$(openssl rand -hex 24)
       printf 'POSTGRES_PASSWORD=%s\nAPP_PASSWORD=%s\n' "$owner" "$app" > .env
     fi ;;
-  up) ./pawly init; docker compose up -d --wait db; docker compose run --build --rm --no-deps migrate ;;
+  up) ./pawly init; docker compose up -d --build --wait api ;;
+  test) for file in tests/sql/*.sql; do ./pawly sql < "$file"; done; docker compose run --build --rm --no-deps tester ;;
   seed) ./pawly sql < db/seeds/control.sql ;;
-  test) for file in tests/sql/*.sql; do ./pawly sql < "$file"; done ;;
   sql) docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U postgres -d pawly ;;
   stop) docker compose stop ;;
   *) echo "See README.md"; exit 2 ;;
