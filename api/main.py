@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from .db import transaction, one
 
+from . import people
+
 app = FastAPI(
     title="Pawly",
     version="1",
@@ -8,6 +10,7 @@ app = FastAPI(
     responses={
         404: {"description": "Нет записи"},
         409: {"description": "Конфликт данных"},
+        503: {"description": "База данных недоступна"},
     },
 )
 
@@ -16,3 +19,6 @@ app = FastAPI(
 def health():
     with transaction() as c:
         return one(c, "SELECT 1 AS ok")
+
+
+app.include_router(people.router)
