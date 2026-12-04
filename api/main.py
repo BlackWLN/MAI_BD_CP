@@ -4,6 +4,7 @@ from .db import transaction, one
 from . import people
 from . import catalog
 from . import bookings
+from . import rematch
 
 app = FastAPI(
     title="Pawly",
@@ -26,3 +27,4 @@ def health():
 app.include_router(people.router)
 app.include_router(catalog.router)
 app.include_router(bookings.router)
+app.include_router(rematch.router)
