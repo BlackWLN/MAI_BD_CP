@@ -16,6 +16,10 @@ WHERE EXISTS(SELECT FROM shifts WHERE executor_id=c.executor_id AND starts<=c.st
  AND NOT EXISTS(SELECT FROM booking_exclusions WHERE booking_id=c.id AND executor_id=c.executor_id)
  AND NOT EXISTS(SELECT FROM bookings WHERE executor_id=c.executor_id AND status<>'cancelled'
                 AND starts<c.finish AND ends>c.starts);
+-- 4. Исполнители без выполненных заказов
+SELECT e.id,e.name FROM executors e LEFT JOIN v_bookings b
+ ON e.id=b.executor_id AND b.status='completed' AND local_day BETWEEN '2026-01-01' AND '2026-01-31'
+WHERE b.id IS NULL;
 -- 5. Отмены среди закрытых заявок без смены исполнителя
 SELECT service_id,round(100.0*count(*) FILTER(WHERE status='cancelled')/count(*),2) AS cancel_pct
 FROM bookings b WHERE status IN ('completed','cancelled')
