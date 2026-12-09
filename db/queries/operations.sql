@@ -25,3 +25,6 @@ SELECT service_id,round(100.0*count(*) FILTER(WHERE status='cancelled')/count(*)
 FROM bookings b WHERE status IN ('completed','cancelled')
 AND NOT EXISTS(SELECT FROM bookings n WHERE n.rematched_from_id=b.id)
 GROUP BY service_id HAVING count(*)>=3;
+-- 6. Повторные подборы по организациям
+SELECT b.organization_id,count(*) FROM v_bookings b
+WHERE EXISTS(SELECT FROM bookings n WHERE n.rematched_from_id=b.id) GROUP BY b.organization_id;
