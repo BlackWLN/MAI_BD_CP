@@ -11,6 +11,7 @@ case "${1:-}" in
     fi ;;
   up) ./pawly init; docker compose up -d --build --wait api ;;
   test) for file in tests/sql/*.sql; do ./pawly sql < "$file"; done; docker compose run --build --rm --no-deps tester ;;
+  reports) ./pawly sql < db/queries/operations.sql; ./pawly sql < db/queries/reports.sql ;;
   seed) ./pawly sql < db/seeds/control.sql; echo "SELECT refresh_totals()" | ./pawly sql ;;
   import) docker compose run -T --rm --no-deps --entrypoint psql migrate -X -v ON_ERROR_STOP=1 -f /db/tools/import_prices.sql < "${2:-db/seeds/prices.csv}" ;;
   generate) docker compose run --build --rm --no-deps tester python db/tools/generate.py "${2:-1200}" ;;
