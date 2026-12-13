@@ -5,6 +5,7 @@ from . import people
 from . import catalog
 from . import bookings
 from . import rematch
+from . import reports
 
 app = FastAPI(
     title="Pawly",
@@ -28,3 +29,4 @@ app.include_router(people.router)
 app.include_router(catalog.router)
 app.include_router(bookings.router)
 app.include_router(rematch.router)
+app.include_router(reports.router)
