@@ -47,5 +47,17 @@ services:
       OWNER_PASSWORD: ${POSTGRES_PASSWORD}
     working_dir: /repo
     command: ["python", "-m", "pytest", "-p", "no:cacheprovider", "-q", "tests"]
+  web:
+    build: ./web
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:${WEB_PORT:-8501}:8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
 volumes:
   data:
