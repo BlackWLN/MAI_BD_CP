@@ -1,0 +1,482 @@
+PostgreSQL 18.6 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit|100003
+ANALYZE
+BEGIN
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+before history
+Limit  (cost=1053.41..1053.46 rows=20 width=22) (actual time=0.390..0.391 rows=20.00 loops=1)
+  Buffers: shared hit=688
+  ->  Sort  (cost=1053.41..1055.40 rows=797 width=22) (actual time=0.389..0.390 rows=20.00 loops=1)
+        Sort Key: starts DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=688
+        ->  Bitmap Heap Scan on bookings  (cost=10.47..1032.20 rows=797 width=22) (actual time=0.070..0.345 rows=804.00 loops=1)
+              Recheck Cond: (customer_id = 7)
+              Heap Blocks: exact=686
+              Buffers: shared hit=688
+              ->  Bitmap Index Scan on booking_order_history  (cost=0.00..10.27 rows=797 width=0) (actual time=0.032..0.032 rows=804.00 loops=1)
+                    Index Cond: (customer_id = 7)
+                    Index Searches: 1
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=48
+Planning Time: 0.137 ms
+Execution Time: 0.400 ms
+Limit  (cost=1053.41..1053.46 rows=20 width=22) (actual time=0.209..0.210 rows=20.00 loops=1)
+  Buffers: shared hit=688
+  ->  Sort  (cost=1053.41..1055.40 rows=797 width=22) (actual time=0.208..0.209 rows=20.00 loops=1)
+        Sort Key: starts DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=688
+        ->  Bitmap Heap Scan on bookings  (cost=10.47..1032.20 rows=797 width=22) (actual time=0.060..0.161 rows=804.00 loops=1)
+              Recheck Cond: (customer_id = 7)
+              Heap Blocks: exact=686
+              Buffers: shared hit=688
+              ->  Bitmap Index Scan on booking_order_history  (cost=0.00..10.27 rows=797 width=0) (actual time=0.027..0.027 rows=804.00 loops=1)
+                    Index Cond: (customer_id = 7)
+                    Index Searches: 1
+                    Buffers: shared hit=2
+Planning Time: 0.001 ms
+Execution Time: 0.214 ms
+Limit  (cost=1053.41..1053.46 rows=20 width=22) (actual time=0.189..0.190 rows=20.00 loops=1)
+  Buffers: shared hit=688
+  ->  Sort  (cost=1053.41..1055.40 rows=797 width=22) (actual time=0.189..0.189 rows=20.00 loops=1)
+        Sort Key: starts DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=688
+        ->  Bitmap Heap Scan on bookings  (cost=10.47..1032.20 rows=797 width=22) (actual time=0.052..0.145 rows=804.00 loops=1)
+              Recheck Cond: (customer_id = 7)
+              Heap Blocks: exact=686
+              Buffers: shared hit=688
+              ->  Bitmap Index Scan on booking_order_history  (cost=0.00..10.27 rows=797 width=0) (actual time=0.027..0.027 rows=804.00 loops=1)
+                    Index Cond: (customer_id = 7)
+                    Index Searches: 1
+                    Buffers: shared hit=2
+Planning Time: 0.000 ms
+Execution Time: 0.193 ms
+Limit  (cost=1053.41..1053.46 rows=20 width=22) (actual time=0.177..0.178 rows=20.00 loops=1)
+  Buffers: shared hit=688
+  ->  Sort  (cost=1053.41..1055.40 rows=797 width=22) (actual time=0.177..0.177 rows=20.00 loops=1)
+        Sort Key: starts DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=688
+        ->  Bitmap Heap Scan on bookings  (cost=10.47..1032.20 rows=797 width=22) (actual time=0.040..0.131 rows=804.00 loops=1)
+              Recheck Cond: (customer_id = 7)
+              Heap Blocks: exact=686
+              Buffers: shared hit=688
+              ->  Bitmap Index Scan on booking_order_history  (cost=0.00..10.27 rows=797 width=0) (actual time=0.021..0.021 rows=804.00 loops=1)
+                    Index Cond: (customer_id = 7)
+                    Index Searches: 1
+                    Buffers: shared hit=2
+Planning Time: 0.000 ms
+Execution Time: 0.180 ms
+before upcoming
+Limit  (cost=1185.52..1185.54 rows=10 width=12) (actual time=0.470..0.470 rows=10.00 loops=1)
+  Buffers: shared hit=1014
+  ->  Sort  (cost=1185.52..1185.62 rows=41 width=12) (actual time=0.469..0.470 rows=10.00 loops=1)
+        Sort Key: starts
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=1014
+        ->  Bitmap Heap Scan on bookings  (cost=75.44..1184.63 rows=41 width=12) (actual time=0.215..0.463 rows=42.00 loops=1)
+              Recheck Cond: ((executor_id = 18) AND (status <> 'cancelled'::text))
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (status = 'confirmed'::text))
+              Rows Removed by Filter: 1473
+              Heap Blocks: exact=995
+              Buffers: shared hit=1014
+              ->  Bitmap Index Scan on no_double_booking  (cost=0.00..75.42 rows=1486 width=0) (actual time=0.076..0.076 rows=1515.00 loops=1)
+                    Index Cond: (executor_id = 18)
+                    Index Searches: 1
+                    Buffers: shared hit=19
+Planning:
+  Buffers: shared hit=30
+Planning Time: 0.076 ms
+Execution Time: 0.952 ms
+Limit  (cost=1185.52..1185.54 rows=10 width=12) (actual time=0.267..0.268 rows=10.00 loops=1)
+  Buffers: shared hit=1014
+  ->  Sort  (cost=1185.52..1185.62 rows=41 width=12) (actual time=0.267..0.267 rows=10.00 loops=1)
+        Sort Key: starts
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=1014
+        ->  Bitmap Heap Scan on bookings  (cost=75.44..1184.63 rows=41 width=12) (actual time=0.145..0.265 rows=42.00 loops=1)
+              Recheck Cond: ((executor_id = 18) AND (status <> 'cancelled'::text))
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (status = 'confirmed'::text))
+              Rows Removed by Filter: 1473
+              Heap Blocks: exact=995
+              Buffers: shared hit=1014
+              ->  Bitmap Index Scan on no_double_booking  (cost=0.00..75.42 rows=1486 width=0) (actual time=0.062..0.062 rows=1515.00 loops=1)
+                    Index Cond: (executor_id = 18)
+                    Index Searches: 1
+                    Buffers: shared hit=19
+Planning Time: 0.001 ms
+Execution Time: 0.272 ms
+Limit  (cost=1185.52..1185.54 rows=10 width=12) (actual time=0.255..0.256 rows=10.00 loops=1)
+  Buffers: shared hit=1014
+  ->  Sort  (cost=1185.52..1185.62 rows=41 width=12) (actual time=0.255..0.255 rows=10.00 loops=1)
+        Sort Key: starts
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=1014
+        ->  Bitmap Heap Scan on bookings  (cost=75.44..1184.63 rows=41 width=12) (actual time=0.134..0.253 rows=42.00 loops=1)
+              Recheck Cond: ((executor_id = 18) AND (status <> 'cancelled'::text))
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (status = 'confirmed'::text))
+              Rows Removed by Filter: 1473
+              Heap Blocks: exact=995
+              Buffers: shared hit=1014
+              ->  Bitmap Index Scan on no_double_booking  (cost=0.00..75.42 rows=1486 width=0) (actual time=0.064..0.064 rows=1515.00 loops=1)
+                    Index Cond: (executor_id = 18)
+                    Index Searches: 1
+                    Buffers: shared hit=19
+Planning Time: 0.000 ms
+Execution Time: 0.259 ms
+Limit  (cost=1185.52..1185.54 rows=10 width=12) (actual time=0.229..0.229 rows=10.00 loops=1)
+  Buffers: shared hit=1014
+  ->  Sort  (cost=1185.52..1185.62 rows=41 width=12) (actual time=0.229..0.229 rows=10.00 loops=1)
+        Sort Key: starts
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=1014
+        ->  Bitmap Heap Scan on bookings  (cost=75.44..1184.63 rows=41 width=12) (actual time=0.109..0.227 rows=42.00 loops=1)
+              Recheck Cond: ((executor_id = 18) AND (status <> 'cancelled'::text))
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (status = 'confirmed'::text))
+              Rows Removed by Filter: 1473
+              Heap Blocks: exact=995
+              Buffers: shared hit=1014
+              ->  Bitmap Index Scan on no_double_booking  (cost=0.00..75.42 rows=1486 width=0) (actual time=0.050..0.050 rows=1515.00 loops=1)
+                    Index Cond: (executor_id = 18)
+                    Index Searches: 1
+                    Buffers: shared hit=19
+Planning Time: 0.000 ms
+Execution Time: 0.232 ms
+before revenue
+HashAggregate  (cost=2857.49..2859.49 rows=200 width=20) (actual time=3.248..3.248 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=1151
+  ->  Nested Loop  (cost=0.16..2842.58 rows=1989 width=8) (actual time=0.577..3.160 rows=2105.00 loops=1)
+        Buffers: shared hit=1151
+        ->  Seq Scan on bookings b  (cost=0.00..2781.05 rows=1989 width=8) (actual time=0.570..2.917 rows=2105.00 loops=1)
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone) AND (status = 'completed'::text))
+              Rows Removed by Filter: 97898
+              Buffers: shared hit=1031
+        ->  Memoize  (cost=0.16..0.20 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=2105)
+              Cache Key: b.executor_id
+              Cache Mode: logical
+              Hits: 2045  Misses: 60  Evictions: 0  Overflows: 0  Memory Usage: 7kB
+              Buffers: shared hit=120
+              ->  Index Scan using executors_pkey on executors e  (cost=0.15..0.19 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=60)
+                    Index Cond: (id = b.executor_id)
+                    Index Searches: 60
+                    Buffers: shared hit=120
+Planning:
+  Buffers: shared hit=44
+Planning Time: 0.143 ms
+Execution Time: 3.260 ms
+HashAggregate  (cost=2857.49..2859.49 rows=200 width=20) (actual time=3.223..3.223 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=1151
+  ->  Nested Loop  (cost=0.16..2842.58 rows=1989 width=8) (actual time=0.571..3.134 rows=2105.00 loops=1)
+        Buffers: shared hit=1151
+        ->  Seq Scan on bookings b  (cost=0.00..2781.05 rows=1989 width=8) (actual time=0.568..2.887 rows=2105.00 loops=1)
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone) AND (status = 'completed'::text))
+              Rows Removed by Filter: 97898
+              Buffers: shared hit=1031
+        ->  Memoize  (cost=0.16..0.20 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=2105)
+              Cache Key: b.executor_id
+              Cache Mode: logical
+              Hits: 2045  Misses: 60  Evictions: 0  Overflows: 0  Memory Usage: 7kB
+              Buffers: shared hit=120
+              ->  Index Scan using executors_pkey on executors e  (cost=0.15..0.19 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=60)
+                    Index Cond: (id = b.executor_id)
+                    Index Searches: 60
+                    Buffers: shared hit=120
+Planning Time: 0.001 ms
+Execution Time: 3.233 ms
+HashAggregate  (cost=2857.49..2859.49 rows=200 width=20) (actual time=3.334..3.334 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=1151
+  ->  Nested Loop  (cost=0.16..2842.58 rows=1989 width=8) (actual time=0.570..3.246 rows=2105.00 loops=1)
+        Buffers: shared hit=1151
+        ->  Seq Scan on bookings b  (cost=0.00..2781.05 rows=1989 width=8) (actual time=0.567..2.999 rows=2105.00 loops=1)
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone) AND (status = 'completed'::text))
+              Rows Removed by Filter: 97898
+              Buffers: shared hit=1031
+        ->  Memoize  (cost=0.16..0.20 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=2105)
+              Cache Key: b.executor_id
+              Cache Mode: logical
+              Hits: 2045  Misses: 60  Evictions: 0  Overflows: 0  Memory Usage: 7kB
+              Buffers: shared hit=120
+              ->  Index Scan using executors_pkey on executors e  (cost=0.15..0.19 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=60)
+                    Index Cond: (id = b.executor_id)
+                    Index Searches: 60
+                    Buffers: shared hit=120
+Planning Time: 0.001 ms
+Execution Time: 3.344 ms
+HashAggregate  (cost=2857.49..2859.49 rows=200 width=20) (actual time=3.402..3.402 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=1151
+  ->  Nested Loop  (cost=0.16..2842.58 rows=1989 width=8) (actual time=0.585..3.318 rows=2105.00 loops=1)
+        Buffers: shared hit=1151
+        ->  Seq Scan on bookings b  (cost=0.00..2781.05 rows=1989 width=8) (actual time=0.581..3.081 rows=2105.00 loops=1)
+              Filter: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone) AND (status = 'completed'::text))
+              Rows Removed by Filter: 97898
+              Buffers: shared hit=1031
+        ->  Memoize  (cost=0.16..0.20 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=2105)
+              Cache Key: b.executor_id
+              Cache Mode: logical
+              Hits: 2045  Misses: 60  Evictions: 0  Overflows: 0  Memory Usage: 7kB
+              Buffers: shared hit=120
+              ->  Index Scan using executors_pkey on executors e  (cost=0.15..0.19 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=60)
+                    Index Cond: (id = b.executor_id)
+                    Index Searches: 60
+                    Buffers: shared hit=120
+Planning Time: 0.001 ms
+Execution Time: 3.413 ms
+before updates
+SAVEPOINT
+Update on bookings  (cost=0.29..49.92 rows=0 width=0) (actual time=14.966..14.966 rows=0.00 loops=1)
+  Buffers: shared hit=20188 dirtied=14 written=14
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..49.92 rows=1050 width=10) (actual time=0.005..0.090 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=16
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.072 ms
+Trigger log_order: time=7.755 calls=1000
+Execution Time: 22.822 ms
+ROLLBACK
+SAVEPOINT
+Update on bookings  (cost=0.29..49.92 rows=0 width=0) (actual time=17.720..17.720 rows=0.00 loops=1)
+  Buffers: shared hit=24709 dirtied=11 written=11
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..49.92 rows=1050 width=10) (actual time=0.007..0.215 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=2015
+Planning Time: 0.001 ms
+Trigger log_order: time=5.039 calls=1000
+Execution Time: 22.797 ms
+ROLLBACK
+SAVEPOINT
+Update on bookings  (cost=0.29..49.92 rows=0 width=0) (actual time=23.404..23.404 rows=0.00 loops=1)
+  Buffers: shared hit=25108 dirtied=20 written=20
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..49.92 rows=1050 width=10) (actual time=0.008..0.216 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=2162
+Planning Time: 0.001 ms
+Trigger log_order: time=4.958 calls=1000
+Execution Time: 28.395 ms
+ROLLBACK
+SAVEPOINT
+Update on bookings  (cost=0.29..49.92 rows=0 width=0) (actual time=23.276..23.276 rows=0.00 loops=1)
+  Buffers: shared hit=25322 dirtied=35 written=35
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..49.92 rows=1050 width=10) (actual time=0.005..0.211 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=2225
+Planning Time: 0.001 ms
+Trigger log_order: time=5.377 calls=1000
+Execution Time: 28.687 ms
+ROLLBACK
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+after history
+Limit  (cost=0.42..59.59 rows=20 width=22) (actual time=0.010..0.020 rows=20.00 loops=1)
+  Buffers: shared hit=18 read=3
+  ->  Index Scan using bench_history on bookings  (cost=0.42..2358.36 rows=797 width=22) (actual time=0.010..0.019 rows=20.00 loops=1)
+        Index Cond: (customer_id = 7)
+        Index Searches: 1
+        Buffers: shared hit=18 read=3
+Planning:
+  Buffers: shared hit=4 read=3
+Planning Time: 0.177 ms
+Execution Time: 0.024 ms
+Limit  (cost=0.42..59.59 rows=20 width=22) (actual time=0.001..0.004 rows=20.00 loops=1)
+  Buffers: shared hit=21
+  ->  Index Scan using bench_history on bookings  (cost=0.42..2358.36 rows=797 width=22) (actual time=0.001..0.003 rows=20.00 loops=1)
+        Index Cond: (customer_id = 7)
+        Index Searches: 1
+        Buffers: shared hit=21
+Planning Time: 0.000 ms
+Execution Time: 0.006 ms
+Limit  (cost=0.42..59.59 rows=20 width=22) (actual time=0.001..0.004 rows=20.00 loops=1)
+  Buffers: shared hit=21
+  ->  Index Scan using bench_history on bookings  (cost=0.42..2358.36 rows=797 width=22) (actual time=0.001..0.003 rows=20.00 loops=1)
+        Index Cond: (customer_id = 7)
+        Index Searches: 1
+        Buffers: shared hit=21
+Planning Time: 0.000 ms
+Execution Time: 0.005 ms
+Limit  (cost=0.42..59.59 rows=20 width=22) (actual time=0.001..0.003 rows=20.00 loops=1)
+  Buffers: shared hit=21
+  ->  Index Scan using bench_history on bookings  (cost=0.42..2358.36 rows=797 width=22) (actual time=0.001..0.003 rows=20.00 loops=1)
+        Index Cond: (customer_id = 7)
+        Index Searches: 1
+        Buffers: shared hit=21
+Planning Time: 0.000 ms
+Execution Time: 0.005 ms
+after upcoming
+Limit  (cost=0.28..41.45 rows=10 width=12) (actual time=0.009..0.015 rows=10.00 loops=1)
+  Buffers: shared hit=10 read=2
+  ->  Index Scan using bench_upcoming on bookings  (cost=0.28..169.08 rows=41 width=12) (actual time=0.009..0.015 rows=10.00 loops=1)
+        Index Cond: ((executor_id = 18) AND (starts >= '2024-02-29 21:00:00+00'::timestamp with time zone))
+        Index Searches: 1
+        Buffers: shared hit=10 read=2
+Planning Time: 0.047 ms
+Execution Time: 0.018 ms
+Limit  (cost=0.28..41.45 rows=10 width=12) (actual time=0.001..0.003 rows=10.00 loops=1)
+  Buffers: shared hit=12
+  ->  Index Scan using bench_upcoming on bookings  (cost=0.28..169.08 rows=41 width=12) (actual time=0.001..0.002 rows=10.00 loops=1)
+        Index Cond: ((executor_id = 18) AND (starts >= '2024-02-29 21:00:00+00'::timestamp with time zone))
+        Index Searches: 1
+        Buffers: shared hit=12
+Planning Time: 0.000 ms
+Execution Time: 0.004 ms
+Limit  (cost=0.28..41.45 rows=10 width=12) (actual time=0.002..0.005 rows=10.00 loops=1)
+  Buffers: shared hit=12
+  ->  Index Scan using bench_upcoming on bookings  (cost=0.28..169.08 rows=41 width=12) (actual time=0.002..0.004 rows=10.00 loops=1)
+        Index Cond: ((executor_id = 18) AND (starts >= '2024-02-29 21:00:00+00'::timestamp with time zone))
+        Index Searches: 1
+        Buffers: shared hit=12
+Planning Time: 0.001 ms
+Execution Time: 0.008 ms
+Limit  (cost=0.28..41.45 rows=10 width=12) (actual time=0.001..0.003 rows=10.00 loops=1)
+  Buffers: shared hit=12
+  ->  Index Scan using bench_upcoming on bookings  (cost=0.28..169.08 rows=41 width=12) (actual time=0.001..0.002 rows=10.00 loops=1)
+        Index Cond: ((executor_id = 18) AND (starts >= '2024-02-29 21:00:00+00'::timestamp with time zone))
+        Index Searches: 1
+        Buffers: shared hit=12
+Planning Time: 0.000 ms
+Execution Time: 0.004 ms
+after revenue
+HashAggregate  (cost=154.36..156.36 rows=200 width=20) (actual time=0.396..0.396 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=27 read=11
+  ->  Hash Join  (cost=37.42..139.44 rows=1989 width=8) (actual time=0.067..0.303 rows=2105.00 loops=1)
+        Hash Cond: (b.executor_id = e.id)
+        Buffers: shared hit=27 read=11
+        ->  Index Only Scan using bench_revenue on bookings b  (cost=0.42..97.20 rows=1989 width=8) (actual time=0.054..0.182 rows=2105.00 loops=1)
+              Index Cond: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone))
+              Heap Fetches: 2105
+              Index Searches: 1
+              Buffers: shared hit=26 read=11
+        ->  Hash  (cost=22.00..22.00 rows=1200 width=8) (actual time=0.008..0.008 rows=63.00 loops=1)
+              Buckets: 2048  Batches: 1  Memory Usage: 19kB
+              Buffers: shared hit=1
+              ->  Seq Scan on executors e  (cost=0.00..22.00 rows=1200 width=8) (actual time=0.003..0.005 rows=63.00 loops=1)
+                    Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.087 ms
+Execution Time: 0.406 ms
+HashAggregate  (cost=154.36..156.36 rows=200 width=20) (actual time=0.325..0.325 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=38
+  ->  Hash Join  (cost=37.42..139.44 rows=1989 width=8) (actual time=0.012..0.231 rows=2105.00 loops=1)
+        Hash Cond: (b.executor_id = e.id)
+        Buffers: shared hit=38
+        ->  Index Only Scan using bench_revenue on bookings b  (cost=0.42..97.20 rows=1989 width=8) (actual time=0.005..0.113 rows=2105.00 loops=1)
+              Index Cond: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone))
+              Heap Fetches: 2105
+              Index Searches: 1
+              Buffers: shared hit=37
+        ->  Hash  (cost=22.00..22.00 rows=1200 width=8) (actual time=0.006..0.006 rows=63.00 loops=1)
+              Buckets: 2048  Batches: 1  Memory Usage: 19kB
+              Buffers: shared hit=1
+              ->  Seq Scan on executors e  (cost=0.00..22.00 rows=1200 width=8) (actual time=0.002..0.003 rows=63.00 loops=1)
+                    Buffers: shared hit=1
+Planning Time: 0.001 ms
+Execution Time: 0.331 ms
+HashAggregate  (cost=154.36..156.36 rows=200 width=20) (actual time=0.311..0.312 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=38
+  ->  Hash Join  (cost=37.42..139.44 rows=1989 width=8) (actual time=0.010..0.221 rows=2105.00 loops=1)
+        Hash Cond: (b.executor_id = e.id)
+        Buffers: shared hit=38
+        ->  Index Only Scan using bench_revenue on bookings b  (cost=0.42..97.20 rows=1989 width=8) (actual time=0.004..0.107 rows=2105.00 loops=1)
+              Index Cond: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone))
+              Heap Fetches: 2105
+              Index Searches: 1
+              Buffers: shared hit=37
+        ->  Hash  (cost=22.00..22.00 rows=1200 width=8) (actual time=0.005..0.005 rows=63.00 loops=1)
+              Buckets: 2048  Batches: 1  Memory Usage: 19kB
+              Buffers: shared hit=1
+              ->  Seq Scan on executors e  (cost=0.00..22.00 rows=1200 width=8) (actual time=0.001..0.003 rows=63.00 loops=1)
+                    Buffers: shared hit=1
+Planning Time: 0.000 ms
+Execution Time: 0.315 ms
+HashAggregate  (cost=154.36..156.36 rows=200 width=20) (actual time=0.310..0.311 rows=2.00 loops=1)
+  Group Key: e.organization_id
+  Batches: 1  Memory Usage: 32kB
+  Buffers: shared hit=38
+  ->  Hash Join  (cost=37.42..139.44 rows=1989 width=8) (actual time=0.009..0.221 rows=2105.00 loops=1)
+        Hash Cond: (b.executor_id = e.id)
+        Buffers: shared hit=38
+        ->  Index Only Scan using bench_revenue on bookings b  (cost=0.42..97.20 rows=1989 width=8) (actual time=0.004..0.108 rows=2105.00 loops=1)
+              Index Cond: ((starts >= '2024-02-29 21:00:00+00'::timestamp with time zone) AND (starts < '2024-03-07 21:00:00+00'::timestamp with time zone))
+              Heap Fetches: 2105
+              Index Searches: 1
+              Buffers: shared hit=37
+        ->  Hash  (cost=22.00..22.00 rows=1200 width=8) (actual time=0.005..0.005 rows=63.00 loops=1)
+              Buckets: 2048  Batches: 1  Memory Usage: 19kB
+              Buffers: shared hit=1
+              ->  Seq Scan on executors e  (cost=0.00..22.00 rows=1200 width=8) (actual time=0.001..0.003 rows=63.00 loops=1)
+                    Buffers: shared hit=1
+Planning Time: 0.000 ms
+Execution Time: 0.314 ms
+after updates
+SAVEPOINT
+Update on bookings  (cost=0.29..50.92 rows=0 width=0) (actual time=20.636..20.636 rows=0.00 loops=1)
+  Buffers: shared hit=30676 read=332 dirtied=350 written=16
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..50.92 rows=1050 width=10) (actual time=0.004..0.218 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=2245
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.031 ms
+Trigger log_order: time=8.264 calls=1000
+Execution Time: 28.939 ms
+ROLLBACK
+SAVEPOINT
+Update on bookings  (cost=0.29..50.92 rows=0 width=0) (actual time=19.924..19.924 rows=0.00 loops=1)
+  Buffers: shared hit=31115 dirtied=16 written=16
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..50.92 rows=1050 width=10) (actual time=0.006..0.230 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=2199
+Planning Time: 0.001 ms
+Trigger log_order: time=7.469 calls=1000
+Execution Time: 27.430 ms
+ROLLBACK
+SAVEPOINT
+Update on bookings  (cost=0.29..50.92 rows=0 width=0) (actual time=16.838..16.839 rows=0.00 loops=1)
+  Buffers: shared hit=31189 dirtied=12 written=12
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..50.92 rows=1050 width=10) (actual time=0.006..0.223 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=2217
+Planning Time: 0.001 ms
+Trigger log_order: time=7.998 calls=1000
+Execution Time: 24.874 ms
+ROLLBACK
+SAVEPOINT
+Update on bookings  (cost=0.29..50.92 rows=0 width=0) (actual time=18.752..18.752 rows=0.00 loops=1)
+  Buffers: shared hit=31407 dirtied=17 written=17
+  ->  Index Scan using bookings_pkey on bookings  (cost=0.29..50.92 rows=1050 width=10) (actual time=0.007..0.219 rows=1000.00 loops=1)
+        Index Cond: ((id >= 100) AND (id <= 1099))
+        Index Searches: 1
+        Buffers: shared hit=2244
+Planning Time: 0.001 ms
+Trigger log_order: time=6.876 calls=1000
+Execution Time: 25.662 ms
+ROLLBACK
+DEALLOCATE ALL
+ROLLBACK
